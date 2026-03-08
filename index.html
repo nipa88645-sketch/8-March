@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта! 🌷</title>
+    <style>
+        /* Все предыдущие стили остаются без изменений */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc7d1 0%, #f8e0e8 40%, #fff0f5 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before, body::after {
+            content: "🌸";
+            font-size: 80px;
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            top: 20px;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+        body::after {
+            bottom: 20px;
+            right: 20px;
+            font-size: 100px;
+            transform: rotate(20deg);
+            content: "🌼";
+        }
+
+        .card {
+            max-width: 680px;
+            width: 100%;
+            height: auto;
+            background: transparent;
+            perspective: 2500px;
+            cursor: pointer;
+            z-index: 10;
+            animation: cardAppear 1s cubic-bezier(0.21, 1.11, 0.35, 1.1) forwards;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: relative;
+            width: 100%;
+            backface-visibility: hidden;
+            border-radius: 48px;
+            padding: 40px 30px 50px 30px;
+            box-shadow: 0 30px 50px rgba(180, 60, 110, 0.25),
+                        0 10px 25px rgba(0, 0, 0, 0.1),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .card-front {
+            transform: rotateY(0deg);
+        }
+
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #ffd0dd, #ffe4ed);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100%;
+        }
+
+        .back-content {
+            color: #a52d5f;
+        }
+
+        .back-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #ffb0c3;
+        }
+
+        .back-content p {
+            font-size: 2rem;
+            font-family: 'Georgia', serif;
+            margin: 20px 0;
+        }
+
+        .back-flowers {
+            font-size: 5rem;
+            line-height: 1.4;
+            letter-spacing: 15px;
+        }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .floating-flowers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.7;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.1));
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .flower1 { top: -20px; left: 5%; animation-delay: 0s; }
+        .flower2 { top: 15px; right: 2%; font-size: 44px; animation-delay: 0.7s; }
+        .flower3 { bottom: -15px; left: 15%; font-size: 38px; animation-delay: 0.3s; }
+        .flower4 { bottom: 10px; right: 10%; font-size: 52px; animation-delay: 1.2s; }
+        .flower5 { top: 40%; left: -25px; font-size: 48px; animation-delay: 0.9s; }
+        .flower6 { top: 60%; right: -20px; font-size: 40px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(6deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .content {
+            text-align: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        .title {
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #a52d5f;
+            text-shadow: 3px 3px 0 #ffd9e5, 5px 5px 0 rgba(255, 200, 220, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            color: #872d4e;
+            background: rgba(255, 240, 245, 0.7);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 30px;
+            font-style: italic;
+            border: 1px solid #ffb8c9;
+            box-shadow: 0 5px 10px rgba(210, 80, 120, 0.15);
+        }
+
+        .verse {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 60px 60px 60px 0;
+            padding: 30px 30px;
+            margin: 25px 0 35px 0;
+            border-left: 6px solid #ff94b2;
+            box-shadow: 0 8px 18px rgba(170, 70, 110, 0.15);
+            transition: background 0.3s;
+        }
+
+        .verse p {
+            font-size: 1.5rem;
+            color: #4a2634;
+            line-height: 1.6;
+            font-family: 'Georgia', serif;
+        }
+
+        .verse i {
+            color: #b33b66;
+            font-size: 1.8rem;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .signature {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #b8426e;
+            margin-top: 10px;
+            text-align: right;
+            padding-right: 20px;
+            transform: rotate(-2deg);
+        }
+
+        .signature span {
+            background: #fff0f5;
+            padding: 6px 18px;
+            border-radius: 40px 40px 0 40px;
+            display: inline-block;
+            border: 2px dashed #ff99bb;
+        }
+
+        .surprise-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .surprise-btn {
+            background: #ff8eb5;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+            padding: 16px 40px;
+            border-radius: 50px;
+            box-shadow: 0 6px 0 #b13e63, 0 10px 18px rgba(180, 60, 100, 0.35);
+            cursor: pointer;
+            transition: all 0.1s ease;
+            border: 2px solid #ffe2ed;
+            letter-spacing: 1px;
+        }
+
+        .surprise-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #b13e63, 0 8px 12px rgba(180, 60, 100, 0.3);
+        }
+
+        .hidden-message {
+            max-width: 450px;
+            margin-top: 25px;
+            background: #fffcdc;
+            border-radius: 40px 40px 40px 4px;
+            padding: 20px 28px;
+            color: #7e3f5a;
+            font-size: 1.5rem;
+            border: 3px solid #ffc1d4;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .hidden-message::before {
+            content: "🌹🌷🥀🌺";
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+        }
+
+        .click-hint {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #a52d5f;
+            background: rgba(255, 240, 245, 0.6);
+            padding: 8px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px dashed #ff99bb;
+            backdrop-filter: blur(2px);
+            animation: hintPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes hintPulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; background: rgba(255, 220, 230, 0.8); }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .send-section {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .name-input {
+            width: 80%;
+            max-width: 300px;
+            padding: 12px 20px;
+            font-size: 1.3rem;
+            border: 2px solid #ffb8c9;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #872d4e;
+            text-align: center;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .name-input:focus {
+            border-color: #ff8eb5;
+            box-shadow: 0 0 10px #ffb0c3;
+        }
+
+        .send-btn {
+            background: #ff8eb5;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 0 #b13e63;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            border: 2px solid #ffe2ed;
+        }
+
+        .send-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #b13e63;
+        }
+
+        /* Новая кнопка "Отправить другому" */
+        .reset-btn {
+            background: #ffe2ed;
+            border: 2px solid #ff8eb5;
+            color: #a52d5f;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .reset-btn:hover {
+            background: #ffd0dd;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            color: #b35f7a;
+            opacity: 0.7;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 550px) {
+            .card-front, .card-back {
+                padding: 25px 15px 35px 15px;
+                border-radius: 40px;
+            }
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.3rem; }
+            .verse p { font-size: 1.2rem; }
+            .signature { font-size: 1.6rem; }
+            .flower { font-size: 24px; }
+            .flower2 { font-size: 34px; }
+            .flower4 { font-size: 40px; }
+            .back-content h2 { font-size: 2.2rem; }
+            .back-content p { font-size: 1.5rem; }
+            .back-flowers { font-size: 3.5rem; }
+            .click-hint { font-size: 1.1rem; }
+            .name-input { font-size: 1.1rem; }
+            .send-btn { font-size: 1.2rem; }
+            .reset-btn { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-flowers">
+        <div class="flower flower1">🌷</div>
+        <div class="flower flower2">🌼</div>
+        <div class="flower flower3">🌸</div>
+        <div class="flower flower4">🌺</div>
+        <div class="flower flower5">🌹</div>
+        <div class="flower flower6">🌻</div>
+    </div>
+
+    <div class="card" id="mainCard">
+        <div class="card-inner">
+            <!-- Лицевая сторона -->
+            <div class="card-front">
+                <div class="content">
+                    <h1 class="title">С 8 марта!</h1>
+                    <div class="subtitle" id="greetingSubtitle">💐 Дорогие женщины 💐</div>
+                    <div class="verse">
+                        <p>Пусть улыбкой сияют глаза,<br>В сердце будет весна круглый год,<br>Исполняются чудеса,<br>И всегда пусть во всём вам везёт!</p>
+                        <p>Счастья, нежности, ярких цветов,<br>Тёплых слов, вдохновенья, тепла,<br>Чтобы жизнь, как в саду из садов,<br>Бесконечно красивой была!</p>
+                        <i>🌿🌷🌿</i>
+                    </div>
+                    <div class="signature">
+                        <span>С любовью,<br>ваш поздравлятор</span>
+                    </div>
+                    <div class="surprise-section">
+                        <button class="surprise-btn" id="surpriseBtn">🌸 Сюрприз 🌸</button>
+                        <div class="hidden-message" id="secretMsg">
+                            Вы — само очарование!<br>Пусть каждый день дарит<br>море цветов и улыбок!
+                        </div>
+                    </div>
+                    <!-- Блок ввода имени и отправки -->
+                    <div class="send-section">
+                        <input type="text" class="name-input" id="recipientName" placeholder="Введите имя получателя" maxlength="30">
+                        <button class="send-btn" id="sendBtn">📨 Отправить</button>
+                        <!-- Новая кнопка сброса -->
+                        <button class="reset-btn" id="resetBtn">🔄 Отправить другому</button>
+                    </div>
+                    <!-- Подсказка -->
+                    <div class="click-hint">👆 нажми на открытку</div>
+                    <div class="footer-note">
+                        <span>✨</span> 8 марта 2025 <span>✨</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Задняя сторона (картинка) -->
+            <div class="card-back">
+                <div class="back-content">
+                    <h2>С праздником весны!</h2>
+                    <div class="back-flowers">
+                        🌷🌷🌷<br>
+                        🌸🌸🌸<br>
+                        🌹🌹🌹
+                    </div>
+                    <p>Пусть сбудутся мечты!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('surpriseBtn');
+            const secret = document.getElementById('secretMsg');
+            const card = document.getElementById('mainCard');
+            const greetingSubtitle = document.getElementById('greetingSubtitle');
+            const recipientInput = document.getElementById('recipientName');
+            const sendBtn = document.getElementById('sendBtn');
+            const resetBtn = document.getElementById('resetBtn'); // Новая кнопка
+
+            // Функция для появления цветочка (сюрприз)
+            function spawnFlower(emoji) {
+                const flowers = ['🌷', '🌹', '🌸', '🌼', '🌺', '🌻'];
+                const symbol = emoji || flowers[Math.floor(Math.random() * flowers.length)];
+
+                const flowerElem = document.createElement('div');
+                flowerElem.innerText = symbol;
+                flowerElem.style.position = 'fixed';
+                flowerElem.style.left = Math.random() * 100 + '%';
+                flowerElem.style.top = Math.random() * 100 + '%';
+                flowerElem.style.fontSize = (30 + Math.random() * 40) + 'px';
+                flowerElem.style.opacity = '0.8';
+                flowerElem.style.pointerEvents = 'none';
+                flowerElem.style.zIndex = '9999';
+                flowerElem.style.transition = 'transform 2s ease-out, opacity 2s';
+                flowerElem.style.transform = 'scale(0.2) rotate(0deg)';
+                document.body.appendChild(flowerElem);
+
+                setTimeout(() => {
+                    flowerElem.style.transform = 'scale(1.8) rotate(30deg) translateY(-150px)';
+                    flowerElem.style.opacity = '0';
+                }, 10);
+
+                setTimeout(() => {
+                    flowerElem.remove();
+                }, 2000);
+            }
+
+            // Обработчик кнопки сюрприза
+            btn.addEventListener('click', function(event) {
+                event.stopPropagation(); // не переворачивать открытку
+
+                secret.classList.toggle('show');
+
+                if (secret.classList.contains('show')) {
+                    btn.textContent = '🌼 Скрыть сюрприз 🌼';
+                    document.body.style.background = 'linear-gradient(145deg, #ffe0e8, #ffeef2, #fbe6f0)';
+                    setTimeout(() => {
+                        document.body.style.background = '';
+                    }, 500);
+                } else {
+                    btn.textContent = '🌸 Сюрприз 🌸';
+                }
+
+                // 6 случайных цветочков
+                for (let i = 0; i < 6; i++) {
+                    spawnFlower();
+                }
+            });
+
+            // Обработчик кнопки отправки (персонализация)
+            sendBtn.addEventListener('click', function(event) {
+                event.stopPropagation(); // не переворачивать открытку
+
+                let name = recipientInput.value.trim();
+                if (name === '') {
+                    name = 'милая женщина';
+                }
+
+                // Меняем текст в подзаголовке
+                greetingSubtitle.innerHTML = `💐 Дорогая ${name} 💐`;
+
+                // Уведомление об отправке (всплывающее)
+                alert(`🌸 Открытка отправлена для ${name}! 🌸`);
+
+                // Небольшой цветочный эффект в честь отправки
+                for (let i = 0; i < 10; i++) {
+                    spawnFlower('🌷');
+                }
+            });
+
+            // Обработчик кнопки "Отправить другому" (сброс)
+            resetBtn.addEventListener('click', function(event) {
+                event.stopPropagation(); // не переворачивать открытку
+
+                // Очищаем поле ввода
+                recipientInput.value = '';
+
+                // Возвращаем исходный подзаголовок
+                greetingSubtitle.innerHTML = '💐 Дорогие женщины 💐';
+
+                // Можно также скрыть скрытое сообщение, если оно открыто (опционально)
+                // secret.classList.remove('show');
+                // btn.textContent = '🌸 Сюрприз 🌸';
+
+                // Небольшой эффект сброса (цветочки)
+                for (let i = 0; i < 8; i++) {
+                    spawnFlower('🌸');
+                }
+
+                // Сообщение не обязательно, но можно уведомить
+                // alert('Можно ввести новое имя и отправить снова!');
+            });
+
+            // Эффекты при наведении на стихи (для красоты)
+            const verseDiv = document.querySelector('.verse');
+            if (verseDiv) {
+                verseDiv.addEventListener('mouseenter', () => {
+                    verseDiv.style.backgroundColor = '#ffeef4';
+                });
+                verseDiv.addEventListener('mouseleave', () => {
+                    verseDiv.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                });
+            }
+
+            // Эффект мерцания заголовка
+            const title = document.querySelector('.title');
+            let glowInterval;
+            title.addEventListener('mouseenter', () => {
+                glowInterval = setInterval(() => {
+                    title.style.textShadow = '3px 3px 0 #ffe2ed, 8px 8px 15px #ffb0c3';
+                }, 100);
+            });
+            title.addEventListener('mouseleave', () => {
+                clearInterval(glowInterval);
+                title.style.textShadow = '3px 3px 0 #ffd9e5, 5px 5px 0 rgba(255, 200, 220, 0.5)';
+            });
+
+            // Клик по открытке (кроме кнопок и поля) — переворот + 101 тюльпан
+            card.addEventListener('click', function(event) {
+                // Игнорируем клики по интерактивным элементам (кнопки, поле ввода)
+                if (event.target === btn || event.target === sendBtn || event.target === resetBtn || event.target === recipientInput) {
+                    return;
+                }
+                // Переключаем класс flipped
+                card.classList.toggle('flipped');
+
+                // Появление 101 тюльпана
+                for (let i = 0; i < 101; i++) {
+                    spawnFlower('🌷');
+                }
+            });
+
+            // Останавливаем всплытие кликов на поле ввода, чтобы оно не вызывало переворот
+            recipientInput.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        })();
+    </script>
+</body>
+</html>
